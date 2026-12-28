@@ -1,4 +1,5 @@
 import { ROWS, treesInRow, STATUS_LABEL, type Alert } from "@/lib/orchard";
+import AppleTree from "./AppleTree";
 import styles from "./simulator.module.css";
 
 type Props = {
@@ -36,7 +37,8 @@ export default function OrchardMap(props: Props) {
                 onClick={() => onSelect(tree.id)}
                 aria-label={`${tree.id} ${alert ? STATUS_LABEL[alert.status] : ""}`}
               >
-                {alert?.status === "suspected" ? "!" : tree.col + 1}
+                <AppleTree state={state} flipped={(row + tree.col) % 2 === 1} />
+                {tree.col + 1}
               </button>
             );
           })}
