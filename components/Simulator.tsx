@@ -5,6 +5,7 @@ import { detectSuspicious } from "@/lib/detector";
 import { ROWS, treesInRow, type Alert, type AlertStatus } from "@/lib/orchard";
 import AlertPanel from "./AlertPanel";
 import OrchardMap from "./OrchardMap";
+import SatelliteMap from "./SatelliteMap";
 import styles from "./simulator.module.css";
 
 export default function Simulator() {
@@ -98,6 +99,12 @@ export default function Simulator() {
           onStatus={setStatus}
         />
       </div>
+
+      <SatelliteMap
+        alerts={alerts}
+        selectedId={selectedId}
+        onSelect={setSelectedId}
+      />
     </main>
   );
 }
